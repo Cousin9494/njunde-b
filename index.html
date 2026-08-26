@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSHOBOZI Supermarket</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🛒 MSHOBOZI
+                <span>Supermarket</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="cart-btn" onclick="openCart()">
+                🛒 Cart
+                <span id="cart-count">0</span>
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO MSHOBOZI</p>
+
+            <h1>
+                Shop Smart.<br>
+                Live Better.
+            </h1>
+
+            <p>
+                Quality products at affordable prices.
+                Everything you need, all in one place.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                SHOP NOW →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+
+        <h2>Shop By Category</h2>
+
+        <div class="category-container">
+
+            <button onclick="filterProducts('all')">
+                🛍️ All
+            </button>
+
+            <button onclick="filterProducts('food')">
+                🍚 Food
+            </button>
+
+            <button onclick="filterProducts('drinks')">
+                🥤 Drinks
+            </button>
+
+            <button onclick="filterProducts('fruit')">
+                🍎 Fruits
+            </button>
+
+            <button onclick="filterProducts('cleaning')">
+                🧹 Cleaning
+            </button>
+
+            <button onclick="filterProducts('personal')">
+                🧴 Personal Care
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products-section" id="products">
+
+        <div class="section-title">
+
+            <div>
+                <p>OUR PRODUCTS</p>
+                <h2>Popular Products</h2>
+            </div>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search products..."
+                onkeyup="searchProducts()"
+            >
+
+        </div>
+
+
+        <div class="products" id="product-list">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card" data-category="food">
+
+                <div class="product-image">
+                    🍚
+                </div>
+
+                <h3>Rice 5KG</h3>
+
+                <p class="description">
+                    High quality premium rice.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 15,000</strong>
+
+                    <button onclick="addToCart('Rice 5KG', 15000)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card" data-category="drinks">
+
+                <div class="product-image">
+                    🥤
+                </div>
+
+                <h3>Coca Cola</h3>
+
+                <p class="description">
+                    Refreshing soft drink.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 2,000</strong>
+
+                    <button onclick="addToCart('Coca Cola', 2000)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card" data-category="fruit">
+
+                <div class="product-image">
+                    🍎
+                </div>
+
+                <h3>Fresh Apples</h3>
+
+                <p class="description">
+                    Fresh and healthy apples.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 8,000</strong>
+
+                    <button onclick="addToCart('Fresh Apples', 8000)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card" data-category="cleaning">
+
+                <div class="product-image">
+                    🧼
+                </div>
+
+                <h3>Bar Soap</h3>
+
+                <p class="description">
+                    Quality household soap.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 3,000</strong>
+
+                    <button onclick="addToCart('Bar Soap', 3000)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+            <div class="product-card" data-category="personal">
+
+                <div class="product-image">
+                    🧴
+                </div>
+
+                <h3>Body Lotion</h3>
+
+                <p class="description">
+                    Moisturizing body lotion.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 12,000</strong>
+
+                    <button onclick="addToCart('Body Lotion', 12000)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+            <div class="product-card" data-category="food">
+
+                <div class="product-image">
+                    🍞
+                </div>
+
+                <h3>Fresh Bread</h3>
+
+                <p class="description">
+                    Freshly baked bread.
+                </p>
+
+                <div class="product-bottom">
+
+                    <strong>TSh 2,500</strong>
+
+                    <button onclick="addToCart('Fresh Bread', 2500)">
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFER -->
+    <section class="offer" id="offers">
+
+        <div>
+
+            <p>SPECIAL OFFER</p>
+
+            <h2>
+                Save More When<br>
+                You Shop More!
+            </h2>
+
+            <p>
+                Get amazing discounts on selected products.
+            </p>
+
+            <button onclick="showOffer()">
+                VIEW OFFERS
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+        <div>
+
+            <p>ABOUT US</p>
+
+            <h2>Everything You Need In One Place</h2>
+
+            <p>
+                Njunde Supermarket is committed to providing
+                quality products, affordable prices and excellent
+                customer service.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>📞 +255 700 000 000</p>
+
+        <p>📧 info@mshobozi.com</p>
+
+        <p>📍 Dar es Salaam, Tanzania</p>
+
+    </section>
+
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cart-modal">
+
+        <div class="cart-box">
+
+            <button class="close" onclick="closeCart()">×</button>
+
+            <h2>🛒 Your Cart</h2>
+
+            <div id="cart-items"></div>
+
+            <hr>
+
+            <h3>
+                Total:
+                <span id="cart-total">TSh 0</span>
+            </h3>
+
+            <button class="checkout" onclick="checkout()">
+                CHECKOUT
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>🛒 MSHOBOZI Supermarket</h3>
+
+        <p>
+            Quality Products • Affordable Prices • Happy Customers
+        </p>
+
+        <p>
+            © 2026 Supermarket. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
